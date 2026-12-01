@@ -14116,7 +14116,7 @@ this.frameContainer.add(this.cornerIconButton(28, 24, '⚙', () => this.openMenu
       }, C.amber);
       this.addIntroButton(770, '点燃第一炷香', () => this.renderIntroOverlay(1));
     } else if (step === 1) {
-      this.addIntroButton(430, '靖平盛世 · 经济稳', () => { this.state.dynasty = '靖平盛世'; this.renderIntroOverlay(2); }, C.jade);
+      this.addIntroButton(430, '永昌盛世 · 经济稳', () => { this.state.dynasty = '永昌盛世'; this.renderIntroOverlay(2); }, C.jade);
       this.addIntroButton(530, '边陲乱世 · 武风强', () => { this.state.dynasty = '边陲乱世'; this.renderIntroOverlay(2); }, C.clay);
       this.addIntroButton(630, '百家争鸣 · 文脉旺', () => { this.state.dynasty = '百家争鸣'; this.renderIntroOverlay(2); }, C.amber);
     } else if (step === 2) {

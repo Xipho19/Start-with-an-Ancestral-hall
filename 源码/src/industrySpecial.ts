@@ -701,7 +701,7 @@ export function industryIncomeBreakdown(
 ): IndustryBreakdown {
   const prices = marketPrices(year);
   const granaryLevel = state.industries.granary?.level ?? 0;
-  const dynastyMultiplier = state.dynasty === '靖平盛世' ? 1.08 : 1;
+  const dynastyMultiplier = state.dynasty === '永昌盛世' ? 1.08 : 1;
   const granaryMultiplier = 1 + granaryLevel * 0.05 + (dynastyMultiplier - 1);
   const commerceLevel = state.household?.stylePoints ? Math.floor((state.household.stylePoints.商贾 ?? 0) / 60) : 0;
   const commerceMultiplier = state.household && commerceLevel >= 2 ? 1.02 : 1;

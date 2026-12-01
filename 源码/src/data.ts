@@ -7718,6 +7718,10 @@ export function normalizeLoadedState(raw: FamilyState): FamilyState {
     }
     : undefined;
   state.dynasty ??= null;
+  // 旧存档里的朝代名已改名，读档时归一到现行选项，避免旧名继续显示或失去加成。
+  if (state.dynasty && !['永昌盛世', '边陲乱世', '百家争鸣'].includes(state.dynasty)) {
+    state.dynasty = '永昌盛世';
+  }
   state.adultAge = state.adultAge === 16 || state.adultAge === 20 ? state.adultAge : 18;
   state.policy ??= null;
   const savedPolicies = Array.isArray(state.activePolicies)
