@@ -1,0 +1,38 @@
+<!doctype html>
+<!--
+  开局一座祠，家族全靠我 —— 版权所有 © 2026
+  本作品的全部代码、美术、音频与文案均受著作权法保护。
+  未经书面授权，禁止抓取、反编译、二次打包或再分发。
+-->
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#111918" />
+    <!-- 对外只提供入口页，不欢迎搜索引擎/抓取器收录与快照，降低被整站扒走的概率 -->
+    <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex" />
+    <meta name="referrer" content="no-referrer" />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <title>祖脉 · 家族经营</title>
+  </head>
+  <body>
+    <main id="game"></main>
+    <div id="boot-screen" role="status" aria-live="polite">
+      <div class="boot-content">
+        <span class="boot-spinner" aria-hidden="true"></span>
+        <span id="boot-message">正在启动游戏...</span>
+        <button id="boot-retry" type="button" hidden>点击重试</button>
+      </div>
+    </div>
+    <script defer src="./lamps/game-rewarded-video-bridge.js"></script>
+    <script defer src="./lamps/game-rewarded-video-platform.js"></script>
+    <script defer src="./lamps/game-progress-bridge.js"></script>
+    <script defer src="./lamps/game-progress-platform.js"></script>
+    <script defer src="./lamps/game-leaderboard-bridge.js"></script>
+    <script defer src="./lamps/game-leaderboard-platform.js"></script>
+    <!-- 状态栏安全区：bridge 必须先于 platform，顺序不能调换 -->
+    <script defer src="./lamps/game-status-bar-bridge.js"></script>
+    <script defer src="./lamps/game-status-bar-platform.js"></script>
+    <script type="module" src="./src/main.ts"></script>
+  </body>
+</html>

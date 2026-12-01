@@ -1,0 +1,26 @@
+{
+  "name": "zu-zong-simulator-h5",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 0.0.0.0",
+    "build": "tsc -b && vite build",
+    "build:engine": "pnpm --filter zu-zong-simulator-core build:package",
+    "optimize:assets": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/optimize-raster-assets.ps1",
+    "prepare:compat-assets": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/prepare-compat-assets.ps1",
+    "verify:save-contract": "node scripts/verify-save-contract.mjs",
+    "verify:compat-assets": "node scripts/verify-compat-assets.mjs",
+    "verify:dist": "node scripts/verify-release.mjs",
+    "package:release": "pnpm optimize:assets && pnpm prepare:compat-assets && pnpm build && pnpm verify:compat-assets && pnpm verify:save-contract && pnpm verify:dist && powershell -NoProfile -ExecutionPolicy Bypass -File scripts/package-release.ps1",
+    "upload:release": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/upload-release.ps1",
+    "preview": "vite preview --host 0.0.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^24.5.0",
+    "@vitejs/plugin-legacy": "^7.2.1",
+    "phaser": "^3.90.0",
+    "typescript": "^5.9.2",
+    "vite": "^7.1.7"
+  }
+}

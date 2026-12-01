@@ -1,0 +1,31 @@
+{
+  "name": "zu-zong-simulator-core",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Reusable Phaser runtime for browser H5 game development.",
+  "scripts": {
+    "build:package": "pnpm build:package:clean && tsc -p tsconfig.lib.json && vite build -c vite.lib.config.ts && pnpm pack --pack-destination artifacts",
+    "build:package:clean": "node -e \"const fs=require('node:fs'); fs.rmSync('package-dist',{recursive:true,force:true}); fs.rmSync('artifacts',{recursive:true,force:true}); fs.mkdirSync('artifacts',{recursive:true})\""
+  },
+  "files": [
+    "package-dist/package",
+    "package-dist/types",
+    "README.md"
+  ],
+  "main": "./package-dist/package/index.cjs",
+  "module": "./package-dist/package/index.js",
+  "types": "./package-dist/types/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./package-dist/types/index.d.ts",
+      "import": "./package-dist/package/index.js",
+      "require": "./package-dist/package/index.cjs"
+    }
+  },
+  "devDependencies": {
+    "@types/node": "^24.5.0",
+    "phaser": "^3.90.0",
+    "typescript": "^5.9.2",
+    "vite": "^7.1.7"
+  }
+}

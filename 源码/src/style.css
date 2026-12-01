@@ -1,0 +1,110 @@
+:root {
+  font-family: "Noto Sans SC", "Microsoft YaHei", sans-serif;
+  color: #e9eee5;
+  background: #111918;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+* { box-sizing: border-box; }
+
+#boot-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  color: #e9eee5;
+  background: #111918;
+  transition: opacity 180ms ease;
+}
+
+#boot-screen[hidden] { display: none; }
+
+#boot-screen[data-state="error"] { background: #111918; }
+
+.boot-content {
+  display: grid;
+  justify-items: center;
+  gap: 14px;
+  max-width: 280px;
+  text-align: center;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+/* 启动失败时附带的「环境摘要」是第二行，需要保留换行。 */
+#boot-message {
+  white-space: pre-line;
+}
+
+.boot-spinner {
+  width: 28px;
+  height: 28px;
+  border: 3px solid rgba(233, 238, 229, 0.24);
+  border-top-color: #e1b86f;
+  border-radius: 50%;
+  animation: boot-spin 800ms linear infinite;
+}
+
+#boot-screen[data-state="error"] .boot-spinner { display: none; }
+
+#boot-retry {
+  min-width: 112px;
+  min-height: 40px;
+  padding: 8px 16px;
+  color: #111918;
+  background: #e1b86f;
+  border: 0;
+  border-radius: 6px;
+  font: inherit;
+  cursor: pointer;
+}
+
+@keyframes boot-spin {
+  to { transform: rotate(360deg); }
+}
+
+html, body, #game {
+  width: 100%;
+  height: 100%;
+  min-height: 100%;
+  margin: 0;
+  overflow: hidden;
+}
+
+#game {
+  /* 顶部状态栏安全区：平台脚本把状态栏高度写进 --sat（脚本自身用 env() 兜底）。
+     画布整体排到状态栏下方，顶部 HUD 与点击热区随画布一起下移，
+     不单独垫 HUD、也不重复垫背景。未接入平台时 --sat 不存在，回落 0。
+     注意：必须有 calc 版本覆盖上一条 min-height:100%，否则扣掉安全区后高度失效，
+     Phaser 的 FIT 会按「整屏」比例算画布，真机表现为左右黑边。 */
+  height: 100vh;
+  height: calc(100vh - var(--sat, 0px));
+  height: calc(100dvh - var(--sat, 0px));
+  margin-top: var(--sat, 0px);
+  min-height: 0;
+  display: grid;
+  place-items: center;
+  background-color: #0d1a16;
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  min-height: 100dvh;
+  background: #111918;
+}
+
+canvas {
+  display: block;
+  /* 手势全部交给游戏处理：否则双指缩放会被浏览器吞掉（变成页面缩放 / 滚动） */
+  touch-action: none;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}

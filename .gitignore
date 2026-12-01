@@ -1,0 +1,14 @@
+# Lamps 认证 Key（本地凭据，禁止提交）
+.lamps/auth-key
+.env
+.env.local
+.env.*
+
+# 构建产物与本地工具（不随源码仓库提交）
+node_modules/
+源码/package-dist/
+源码/dist/
+.claude/
+*.log
+Thumbs.db
+.DS_Store
